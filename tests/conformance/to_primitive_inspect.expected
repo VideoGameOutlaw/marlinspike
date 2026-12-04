@@ -1,0 +1,8 @@
+7 S D 14 true S S true
+2 1 10
+6
+TypeError
+TypeError
+[ '\ud83d', 'x\ude00', '😀', '􏿿', '\x7F\x80\x9F ', 'ÿ' ]
+{ '\ud800': '\udc00' }
+Cannot set properties of undefined (setting 'Symbol(key)')

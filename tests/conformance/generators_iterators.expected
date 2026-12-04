@@ -1,0 +1,13 @@
+[ 0, 1, 2, 3, 4 ]
+got 1
+cleanup
+cleanup
+{ value: 1, done: false } { value: 7, done: true } { value: undefined, done: true }
+0 10 20 end
+[ 1, 2, 0, 1, 'after' ]
+[ 1, 2, 3, 4 ]
+closed
+true function
+caught boom
+0 0
+1 0

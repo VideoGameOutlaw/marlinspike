@@ -1,0 +1,11 @@
+17 55357 56832 128512 15 😀
+HÉLLO 😀 WÖRLD 𝄞 örld 𝄞 él 6 [ 'héllo', '😀', 'wörld', '𝄞' ]
+121abc abc   trim| xxx a+b+c
+o true true true abc12
+[ 'a', 'b', '', 'c' ] [ 'a', 'b', 'c' ] [ 'a', 'b' ] ttest -1
+Hi 😀 true AB it's tab	here
+multi
+line nested inner 2 1,2 [object Object] null undefined
+b undefined true SS 1
+1 "\ud83d" "😀" " \u0007"
+abc [ 'Mango', 'Zebra', 'apple' ]

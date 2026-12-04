@@ -1,0 +1,28 @@
+// Object and Array built-ins, property order, stable sort
+const o = { b: 1, a: 2, 10: "ten", 2: "two", [Symbol("s")]: 3 };
+o.c = 3;
+console.log(Object.keys(o), Object.values(o), Object.entries(o).length);
+delete o.a;
+console.log(Object.keys(o), "a" in o, o.hasOwnProperty("b"));
+const proto = { greet() { return "hi " + this.n; } };
+const child = Object.create(proto, { n: { value: "kid", enumerable: true } });
+console.log(child.greet(), Object.getPrototypeOf(child) === proto, Object.keys(child));
+const frozen = Object.freeze({ k: 1 });
+frozen.k = 2; frozen.z = 3;
+console.log(frozen, Object.isFrozen(frozen));
+Object.defineProperty(o, "hidden", { value: 9, enumerable: false });
+console.log(o.hidden, Object.keys(o).includes("hidden"), JSON.stringify(o));
+console.log(Object.assign({}, { a: 1 }, null, { b: 2 }), { ...{ x: 1 }, y: 2 }, Object.fromEntries([["p", 1]]));
+const people = [{ n: "a", age: 30 }, { n: "b", age: 25 }, { n: "c", age: 30 }, { n: "d", age: 25 }];
+console.log(people.sort((x, y) => x.age - y.age).map(p => p.n).join(""));
+console.log([10, 9, 1, 2, 100].sort(), [3, undefined, 1, , 2].sort(), [5, 1, 4].sort((a, b) => b - a));
+const arr = [1, 2, 3, 4, 5];
+console.log(arr.slice(1, -1), arr.splice(1, 2, "x", "y", "z"), arr, arr.indexOf("y"), arr.includes(NaN), [NaN].includes(NaN));
+console.log(arr.reduce((acc, v) => acc + v, ""), [[1, 2], [3]].flat(), [1, 2].flatMap(v => [v, v * 10]), arr.find(v => v > 4), arr.findIndex(v => v === "z"));
+console.log([1, 2, 3].join("-"), [].join(), [null, [undefined, [1]]].toString(), Array.from({ length: 3 }, (_, i) => i * i), Array.of(7, 8));
+console.log([3, 1, 2].reverse(), [1, 2, 3].fill(0, 1), new Array(3), new Array(3).length, [1, , 3], Array.isArray([]));
+const big = []; for (let i = 0; i < 30; i++) big.push(i * 3);
+console.log(big);
+console.log([1, 2, 3].some(x => x > 2), [1, 2, 3].every(x => x > 0), [1, 2].concat([3], 4), arr.at(-1), arr.lastIndexOf(5));
+console.log({ nested: { deep: { deeper: { deepest: 1 } } }, arr: [[1, [2, [3, [4]]]]] });
+console.log([{ a: 1, b: { c: [1, 2, 3] } }], [function foo() {}, class Bar {}, () => 1, Symbol("q")]);

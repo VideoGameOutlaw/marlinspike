@@ -1,0 +1,18 @@
+[ 'b', 'a', 1, NaN, 0 ] nan zero 5 true
+a=2 1=one NaN=nan 0=zero b=3
+[ 3, 2, 4 ] 3 true
+5
+{"name":"x","list":[1,2.5,0,1e+21,"q\"\\\n\t"],"nested":{"t":true,"f":false,"n":null}}
+true
+[null,null,null,null] {
+  "a": [
+    {},
+    []
+  ]
+}
+"\u0001" é
+ [ 1, 2000, -0.5, true, null ]
+{"replaced":1} 5
+SyntaxError
+TypeError
+Map(1) { { k: 1 } => [ 1, 2 ] } Set(2) { 'a', { b: 2 } } Map(0) {} Set(0) {}

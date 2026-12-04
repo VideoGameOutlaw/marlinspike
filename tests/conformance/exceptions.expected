@@ -1,0 +1,20 @@
+finally runs
+try
+g finally
+caught x
+iter 0
+iter 1
+iter 2
+done
+2
+inner finally
+TypeError: inner
+RangeError/true,ReferenceError/true,SyntaxError/true,Error/true 1
+ReferenceError undefinedFunction is not defined
+Cannot read properties of undefined (reading 'prop')
+o.method is not a function
+custom true
+5
+fa b fb
+true
+Reduce of empty array with no initial value

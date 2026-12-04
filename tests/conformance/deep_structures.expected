@@ -1,0 +1,5 @@
+flat: RangeError
+cycle: RangeError
+[ 1, 2, 3, 4 ] [ 1, 2, [ 3 ] ] [ 1, 2 ]
+1
+1001 1001

@@ -1,0 +1,72 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  build-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            cc: gcc
+          - os: ubuntu-24.04
+            cc: clang
+          - os: macos-15
+            cc: clang
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: make -j4 CC=${{ matrix.cc }}
+      - run: sh tests/run.sh build/marlinspike
+      - name: every file compiles on its own
+        run: for f in src/*.c; do ${{ matrix.cc }} -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -ffp-contract=off -fsyntax-only "$f" || exit 1; done
+  sanitizers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ASAN_OPTIONS: detect_leaks=0
+      UBSAN_OPTIONS: print_stacktrace=1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: make -j4 CC=clang CFLAGS="-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer"
+      - run: sh tests/run.sh build/marlinspike
+      - run: sh tests/run.sh build/marlinspike --gc-stress
+      - run: node tests/fuzz/fuzz.mjs build/marlinspike 7001 300 --gc-stress
+  gc-stress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: make -j4 CC=gcc
+      - run: sh tests/run.sh build/marlinspike --gc-stress
+      - run: sh tests/run.sh build/marlinspike --no-ic
+      - run: sh tools/planted.sh
+  fuzz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: make -j4 CC=gcc
+      - run: node tests/fuzz/fuzz.mjs build/marlinspike 1 2000
+  page:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci && npm run build
+        working-directory: web
+      - run: npx playwright install --with-deps chromium && npx playwright test
+        working-directory: web

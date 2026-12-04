@@ -1,0 +1,11 @@
+{"a":1,"c":{"a":5},"1":"one","b":2}
+{"a":2,"b":"x","n":{"m":4},"arr":[2,"y"]}
+{"b":2} ["",5] [""]
+[null,2] {
+→	"a": [
+→	→	1
+→	]
+}
+{ a: 2, c: 3 }
+[ 1, <1 empty item>, 3 ] bobject
+0=true y=[true] x={"y":[true]} z=null ={"x":{"y":[true]},"z":null}

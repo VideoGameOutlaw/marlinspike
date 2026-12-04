@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Georgia, 'Palatino Linotype', serif">
+  <rect width="900" height="300" fill="#13263b"/>
+  <rect y="290" width="900" height="10" fill="#b8925a"/>
+  <path d="M0 290 L900 290" stroke="#8a6a3c" stroke-width="2" stroke-dasharray="6 3"/>
+  <text x="40" y="58" fill="#f6f1e6" font-size="34" font-weight="bold">Marlinspike</text>
+  <text x="40" y="86" fill="#d9d2c2" font-size="16">a JavaScript engine in plain C11, from source text to NaN-boxed values</text>
+  <g font-size="15" fill="#13263b" text-anchor="middle">
+    <g transform="translate(40,130)"><rect width="120" height="56" rx="6" fill="#f6f1e6"/><text x="60" y="25">lexer</text><text x="60" y="44" font-size="11" fill="#5d6874">tokens + line breaks</text></g>
+    <g transform="translate(200,130)"><rect width="120" height="56" rx="6" fill="#f6f1e6"/><text x="60" y="25">parser</text><text x="60" y="44" font-size="11" fill="#5d6874">syntax tree, ASI</text></g>
+    <g transform="translate(360,130)"><rect width="120" height="56" rx="6" fill="#f6f1e6"/><text x="60" y="25">resolver</text><text x="60" y="44" font-size="11" fill="#5d6874">scopes, captures</text></g>
+    <g transform="translate(520,130)"><rect width="120" height="56" rx="6" fill="#f6f1e6"/><text x="60" y="25">compiler</text><text x="60" y="44" font-size="11" fill="#5d6874">register bytecode</text></g>
+    <g transform="translate(680,130)"><rect width="180" height="56" rx="6" fill="#b8925a"/><text x="90" y="25" fill="#13263b">interpreter</text><text x="90" y="44" font-size="11" fill="#13263b">shapes + inline caches</text></g>
+  </g>
+  <g stroke="#b8925a" stroke-width="3" fill="none">
+    <path d="M160 158 H200"/><path d="M320 158 H360"/><path d="M480 158 H520"/><path d="M640 158 H680"/>
+  </g>
+  <g font-size="13" fill="#d9d2c2">
+    <text x="680" y="222">precise mark-sweep GC</text>
+    <text x="680" y="242">generators, async/await</text>
+    <text x="40" y="222">differential fuzzing against Node: 5,000 programs</text>
+    <text x="40" y="242">conformance suite, planted-bug check, ASan + GC stress</text>
+  </g>
+  <g fill="none" stroke="#b8925a" stroke-width="3" transform="translate(820,40)"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="6"/><path d="M20 34 V60"/></g>
+</svg>

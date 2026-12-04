@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marlinspike: a JavaScript engine in C, running here as WebAssembly</title>
+<meta name="description" content="Type JavaScript and watch Marlinspike tokenize, parse, compile and execute it, with registers and hidden classes drawn step by step.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <svg class="knot" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c14 0 22 10 22 20S44 46 32 46 10 36 10 26 18 6 32 6zm0 10c-8 0-12 5-12 10s4 10 12 10 12-5 12-10-4-10-12-10zM32 46v14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+  <div>
+    <h1>Marlinspike</h1>
+    <p class="lede">A JavaScript engine written in C11, compiled to WebAssembly for this page. Type a program, then follow it through tokens, syntax tree, bytecode and execution.</p>
+  </div>
+</header>
+<div class="rope" aria-hidden="true"></div>
+<main>
+  <section class="panel editor-panel" aria-labelledby="src-h">
+    <div class="panel-head">
+      <h2 id="src-h">Source</h2>
+      <label class="examples">Example
+        <select id="example" aria-label="Example program"></select>
+      </label>
+    </div>
+    <textarea id="source" aria-label="JavaScript source" spellcheck="false"></textarea>
+    <div class="actions">
+      <button id="run" type="button">Run</button>
+      <span id="status" role="status" aria-live="polite"></span>
+    </div>
+    <h3>Output</h3>
+    <pre id="output" aria-label="Program output" tabindex="0"></pre>
+  </section>
+  <section class="panel views" aria-label="Engine views">
+    <div role="tablist" aria-label="Views" class="tabs">
+      <button role="tab" id="tab-step" aria-selected="true" aria-controls="view-step">Step</button>
+      <button role="tab" id="tab-bytecode" aria-selected="false" aria-controls="view-bytecode">Bytecode</button>
+      <button role="tab" id="tab-tokens" aria-selected="false" aria-controls="view-tokens">Tokens</button>
+      <button role="tab" id="tab-ast" aria-selected="false" aria-controls="view-ast">Syntax tree</button>
+      <button role="tab" id="tab-ic" aria-selected="false" aria-controls="view-ic">Caches</button>
+    </div>
+    <div role="tabpanel" id="view-step" aria-labelledby="tab-step">
+      <div class="stepper">
+        <button id="prev" type="button" aria-label="Previous step">&#8249;</button>
+        <input id="slider" type="range" min="0" max="0" value="0" aria-label="Execution step">
+        <button id="next" type="button" aria-label="Next step">&#8250;</button>
+      </div>
+      <p id="where" class="where"></p>
+      <div class="step-grid">
+        <div>
+          <h3>Instruction</h3>
+          <ol id="code" class="code" aria-label="Current function bytecode"></ol>
+        </div>
+        <div>
+          <h3>Registers</h3>
+          <table class="regs" aria-label="Register file"><tbody id="regs"></tbody></table>
+        </div>
+      </div>
+      <h3>Hidden classes</h3>
+      <canvas id="shapes" width="640" height="260" aria-label="Hidden class transition graph" role="img"></canvas>
+    </div>
+    <div role="tabpanel" id="view-bytecode" aria-labelledby="tab-bytecode" hidden><pre id="bytecode" class="scroll"></pre></div>
+    <div role="tabpanel" id="view-tokens" aria-labelledby="tab-tokens" hidden><div id="tokens" class="tokens scroll"></div></div>
+    <div role="tabpanel" id="view-ast" aria-labelledby="tab-ast" hidden><div id="ast" class="ast scroll"></div></div>
+    <div role="tabpanel" id="view-ic" aria-labelledby="tab-ic" hidden><pre id="ic" class="scroll"></pre></div>
+  </section>
+</main>
+<footer>
+  <p>Marlinspike is an experiment. Source, tests and measurements are in the repository. The engine in this page is the same C code, built with <code>clang --target=wasm32</code> and no C library.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

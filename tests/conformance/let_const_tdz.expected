@@ -1,0 +1,11 @@
+ReferenceError Cannot access 'a' before initialization
+2
+1
+[ 0, 1, 2 ]
+[ 3, 3, 3 ]
+TypeError Assignment to constant variable.
+Cannot access 'x' before initialization
+inner!
+6
+7
+undefined number object function symbol

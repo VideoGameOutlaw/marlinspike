@@ -1,0 +1,13 @@
+{
+  "name": "marlinspike-page",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@yowasp/clang": "22.0.0-git20695-13"
+  }
+}

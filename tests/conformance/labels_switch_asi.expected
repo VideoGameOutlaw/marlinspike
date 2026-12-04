@@ -1,0 +1,16 @@
+00,01,10,11,20,21
+in block
+[
+  'one',
+  'string one',
+  'two-three 20',
+  'two-three 30',
+  'four',
+  'other'
+]
+[ 2, 3 ]
+1 2
+undefined
+1 2 3
+3
+3
