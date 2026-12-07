@@ -177,7 +177,7 @@ compiled functions and the shape tree, all as JSON.
 
 ## Testing
 
-* `tests/conformance/` — fourteen feature files whose expected output was
+* `tests/conformance/` — 24 feature files whose expected output was
   produced once by Node 22 and checked in, so CI needs no Node for them.
 * `tests/fuzz/` — a seeded generator of random programs (coercions with every
   binary operator, closures in loops, exceptions with `finally`, generators,
